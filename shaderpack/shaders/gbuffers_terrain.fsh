@@ -8,7 +8,7 @@
  * per-pixel height in alpha (for example, LabPBR-style material maps).
  */
 
-#define POM_DEPTH 0.035 // [0.0 0.01 0.02 0.035 0.05]
+#define POM_DEPTH 0.0015 // [0.0 0.0005 0.001 0.0015 0.0025]
 #define POM_STEPS 24    // [8 16 24 32]
 
 uniform sampler2D texture;
@@ -30,7 +30,7 @@ vec2 parallaxOcclusionUV(vec2 uv, vec3 viewDirTS) {
     float h0 = texture2D(normals, uv).a;
     float h1 = texture2D(normals, uv + uvDx).a;
     float h2 = texture2D(normals, uv + uvDy).a;
-    float heightRange = max(max(h0, h1, h2) - min(h0, h1, h2), 0.0);
+    float heightRange = (max(max(h0, h1), h2) - min(min(h0, h1), h2));
 
     if (heightRange < 0.002) {
         return uv;

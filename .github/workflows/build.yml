@@ -10,6 +10,9 @@ on:
 permissions:
   contents: read
 
+env:
+  MINECRAFT_TARGET: "26.3"
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,8 +20,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Validate shader pack and POM settings
+      - name: Validate Minecraft target and POM settings
         run: |
+          test "$MINECRAFT_TARGET" = "26.3"
           test -d shaderpack/shaders
           test -f shaderpack/shaders.properties
           test -f shaderpack/shaders/gbuffers_terrain.vsh
@@ -31,22 +35,22 @@ jobs:
           grep -q '#define POM_DISTANCE' shaderpack/shaders/gbuffers_terrain.fsh
           grep -q 'sliders=POM_DEPTH POM_STEPS POM_DISTANCE' shaderpack/shaders.properties
 
-      - name: Package Iris shader
+      - name: Package Iris shader for Minecraft 26.3
         run: |
           mkdir -p dist
           cd shaderpack
-          zip -r ../dist/Choclite-Iris-Shader.zip .
+          zip -r ../dist/Choclite-Iris-Shader-MC-${MINECRAFT_TARGET}.zip .
 
       - name: Verify packaged shader
         run: |
-          unzip -t dist/Choclite-Iris-Shader.zip
-          unzip -p dist/Choclite-Iris-Shader.zip shaders/gbuffers_terrain.fsh | grep -q 'parallaxOcclusionUV'
-          unzip -p dist/Choclite-Iris-Shader.zip shaders/gbuffers_terrain.fsh | grep -q '#define POM_ENABLED'
+          unzip -t dist/Choclite-Iris-Shader-MC-${MINECRAFT_TARGET}.zip
+          unzip -p dist/Choclite-Iris-Shader-MC-${MINECRAFT_TARGET}.zip shaders/gbuffers_terrain.fsh | grep -q 'parallaxOcclusionUV'
+          unzip -p dist/Choclite-Iris-Shader-MC-${MINECRAFT_TARGET}.zip shaders/gbuffers_terrain.fsh | grep -q '#define POM_ENABLED'
 
       - name: Upload shader ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: Choclite-Iris-Shader
-          path: dist/Choclite-Iris-Shader.zip
+          name: Choclite-Iris-Shader-MC-26.3
+          path: dist/Choclite-Iris-Shader-MC-26.3.zip
           if-no-files-found: error
           retention-days: 30

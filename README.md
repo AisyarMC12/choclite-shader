@@ -1,21 +1,23 @@
 # Choclite Iris Shader
 
-A lightweight GLSL 1.20 Iris/OptiFine-style shader pack scaffold with terrain parallax occlusion mapping (POM).
+A lightweight GLSL 1.20 Iris/OptiFine-style shader pack with terrain parallax occlusion mapping (POM).
 
-## POM material support
+## POM Shader Options
 
-The terrain fragment pass ray-marches the alpha channel of the `normals` sampler and offsets the diffuse atlas UVs. For visible block depth, use a PBR resource pack that provides normal maps with per-pixel height stored in alpha (LabPBR-style height data).
+Open the shader's **Shader Options** menu to adjust:
 
-POM controls are available in shader options:
+| Option | Default | Available values | Effect |
+|---|---:|---|---|
+| `POM_ENABLED` | `1` | `0`, `1` | Turns POM off or on. |
+| `POM_DEPTH` | `0.0015` | `0.0`, `0.0005`, `0.001`, `0.0015`, `0.0025` | Controls apparent material depth. |
+| `POM_STEPS` | `24` | `8`, `16`, `24`, `32` | Controls ray-march quality and cost. |
+| `POM_DISTANCE` | `64` | `16`, `32`, `48`, `64`, `96` blocks | Sets the distance where POM fades out. |
 
-- `POM_DEPTH`: apparent depth strength; default `0.035`.
-- `POM_STEPS`: ray-march quality; default `24` (supported values 8, 16, 24, 32).
-
-Without height data, the shader detects locally flat/absent height and leaves UVs unchanged. POM creates a depth illusion on the material surface; it does not change block geometry or silhouette.
+For visible block depth, use a PBR resource pack whose normal texture stores per-pixel height in its alpha channel (for example, LabPBR-style material maps). Without height variation the shader leaves UVs unchanged. POM creates a surface-depth illusion; it does not change block geometry or silhouettes.
 
 ## Build
 
-Every push to `main`, pull request to `main`, or manual workflow dispatch runs GitHub Actions. The workflow validates the shader-pack layout, creates `Choclite-Iris-Shader.zip`, and uploads it as an Actions artifact.
+Every push to `main`, pull request to `main`, or manual workflow dispatch runs GitHub Actions. The workflow validates the shader settings and terrain POM pass, packages `Choclite-Iris-Shader.zip`, verifies the archive, and uploads it as an Actions artifact.
 
 ## Install
 
@@ -23,4 +25,4 @@ Download the ZIP from the successful workflow run's **Artifacts** section and pl
 
 ## Visual direction
 
-The project targets a cinematic day-to-night look: clear daytime, warm golden hour, pink twilight, deep blue hour, starry nights, and reflective nighttime water. Those broader sky and water effects are still future shader passes; POM is currently implemented in the terrain pass.
+The project targets a cinematic day-to-night look: clear daytime, warm golden hour, pink twilight, deep blue hour, starry nights, and reflective nighttime water. Those broader sky and water effects are still future shader passes; POM is implemented in the terrain pass.

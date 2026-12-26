@@ -17,7 +17,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Validate shader pack and POM pass
+      - name: Validate shader pack and POM settings
         run: |
           test -d shaderpack/shaders
           test -f shaderpack/shaders.properties
@@ -25,7 +25,11 @@ jobs:
           test -f shaderpack/shaders/gbuffers_terrain.fsh
           grep -q 'uniform sampler2D normals;' shaderpack/shaders/gbuffers_terrain.fsh
           grep -q 'parallaxOcclusionUV' shaderpack/shaders/gbuffers_terrain.fsh
-          grep -q 'POM_DEPTH' shaderpack/shaders.properties
+          grep -q '#define POM_ENABLED' shaderpack/shaders/gbuffers_terrain.fsh
+          grep -q '#define POM_DEPTH' shaderpack/shaders/gbuffers_terrain.fsh
+          grep -q '#define POM_STEPS' shaderpack/shaders/gbuffers_terrain.fsh
+          grep -q '#define POM_DISTANCE' shaderpack/shaders/gbuffers_terrain.fsh
+          grep -q 'sliders=POM_DEPTH POM_STEPS POM_DISTANCE' shaderpack/shaders.properties
 
       - name: Package Iris shader
         run: |
@@ -37,6 +41,7 @@ jobs:
         run: |
           unzip -t dist/Choclite-Iris-Shader.zip
           unzip -p dist/Choclite-Iris-Shader.zip shaders/gbuffers_terrain.fsh | grep -q 'parallaxOcclusionUV'
+          unzip -p dist/Choclite-Iris-Shader.zip shaders/gbuffers_terrain.fsh | grep -q '#define POM_ENABLED'
 
       - name: Upload shader ZIP
         uses: actions/upload-artifact@v4

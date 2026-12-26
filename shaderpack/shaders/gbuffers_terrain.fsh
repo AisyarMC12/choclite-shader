@@ -4,12 +4,15 @@
  * Choclite POM terrain pass
  *
  * Height source: alpha channel of the Iris/OptiFine "normals" sampler.
- * For visible parallax, use a PBR resource pack whose normal texture stores
- * per-pixel height in alpha (for example, LabPBR-style material maps).
+ * Use a PBR resource pack that stores per-pixel height in the normal-map
+ * alpha channel (for example, LabPBR-style material maps).
  */
 
+// Shader Options: POM_ENABLED is a toggle; the others are adjustable values.
+#define POM_ENABLED 1 // [0 1]
 #define POM_DEPTH 0.0015 // [0.0 0.0005 0.001 0.0015 0.0025]
-#define POM_STEPS 24    // [8 16 24 32]
+#define POM_STEPS 24 // [8 16 24 32]
+#define POM_DISTANCE 64.0 // [16.0 32.0 48.0 64.0 96.0]
 
 uniform sampler2D texture;
 uniform sampler2D normals;
@@ -20,7 +23,10 @@ varying vec3 viewPos;
 varying vec3 viewNormal;
 
 vec2 parallaxOcclusionUV(vec2 uv, vec3 viewDirTS) {
-    if (POM_DEPTH <= 0.0001 || viewDirTS.z <= 0.05) {
+    float viewDistance = length(viewPos);
+    float distanceFade = 1.0 - smoothstep(POM_DISTANCE * 0.65, POM_DISTANCE, viewDistance);
+
+    if (POM_DEPTH <= 0.00001 || distanceFade <= 0.001 || viewDirTS.z <= 0.05) {
         return uv;
     }
 
@@ -30,7 +36,7 @@ vec2 parallaxOcclusionUV(vec2 uv, vec3 viewDirTS) {
     float h0 = texture2D(normals, uv).a;
     float h1 = texture2D(normals, uv + uvDx).a;
     float h2 = texture2D(normals, uv + uvDy).a;
-    float heightRange = (max(max(h0, h1), h2) - min(min(h0, h1), h2));
+    float heightRange = max(max(h0, h1), h2) - min(min(h0, h1), h2);
 
     if (heightRange < 0.002) {
         return uv;
@@ -38,7 +44,7 @@ vec2 parallaxOcclusionUV(vec2 uv, vec3 viewDirTS) {
 
     float layers = mix(float(POM_STEPS), 8.0, clamp(viewDirTS.z, 0.0, 1.0));
     float layerStep = 1.0 / layers;
-    vec2 totalOffset = (viewDirTS.xy / max(viewDirTS.z, 0.08)) * POM_DEPTH;
+    vec2 totalOffset = (viewDirTS.xy / max(viewDirTS.z, 0.08)) * POM_DEPTH * distanceFade;
     vec2 deltaUV = totalOffset / layers;
 
     vec2 currentUV = uv;
@@ -89,9 +95,13 @@ vec3 viewToTangent(vec3 viewDirection) {
 }
 
 void main() {
+    vec2 materialUV = texcoord;
+
+#if POM_ENABLED == 1
     vec3 viewDirection = normalize(-viewPos);
     vec3 viewDirectionTS = viewToTangent(viewDirection);
-    vec2 materialUV = parallaxOcclusionUV(texcoord, viewDirectionTS);
+    materialUV = parallaxOcclusionUV(texcoord, viewDirectionTS);
+#endif
 
     vec4 albedo = texture2D(texture, materialUV) * vertexColor;
     gl_FragColor = albedo;

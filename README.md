@@ -10,6 +10,16 @@ A lightweight GLSL shader pack targeting **Minecraft: Java Edition 26.3** with t
 
 The GitHub Actions artifact is labeled `Choclite-Iris-Shader-MC-26.3.zip`. The build validates the pack structure and packages the shader files. It does not launch Minecraft, so in-game rendering still needs to be tested on a 26.3 installation with Iris.
 
+## Horizon and PlayHorizon
+
+ChocLite is published in the [PlayHorizon mod catalogue](https://playhorizon.dev/mods/choclite) as **ChocLite Shader**. The listing identifies version **1.0.0** for **Minecraft 26.3** and provides installation through Horizon's Mods catalogue or by manually placing the ZIP in the `shaderpacks/` folder.
+
+This listing confirms that ChocLite is available for Horizon. It does not establish compatibility with every Horizon client version or every Minecraft version. The Iris build and Horizon catalogue release are separate distribution paths; check the relevant release listing for the package and version you intend to use.
+
+## License
+
+ChocLite is distributed under the **MIT License**. See the [LICENSE](LICENSE) file in this repository for the complete license text.
+
 ## POM Shader Options
 
 Open the shader's **Shader Options** menu to adjust:

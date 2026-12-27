@@ -1,4 +1,4 @@
-// ---- MirageLite 0.6.2 options ----
+// ---- ChocLite Shader 1.0.1 options (Minecraft 26.4.1 target) ----
 #define SHADOWS                 // Sun shadows (daytime only, overworld only). Off = skylight fake shadows
 #define AMBIENT_OCCLUSION       // 4-tap depth AO, fades out with distance
 #define CLOUDS                  // Procedural sky clouds (sky pixels only)

@@ -21,6 +21,9 @@
 #define EXPOSURE 1.0            //[0.6 0.7 0.8 0.9 1.0 1.15 1.3 1.5]
 #define SATURATION 1.10         //[0.8 0.9 1.0 1.1 1.2 1.3]
 #define FOG_DENSITY 1.0         //[0.0 0.5 1.0 1.5 2.0]
+#define SILHOUETTE_OUTLINE      // Soft white depth-edge outline
+#define SILHOUETTE_RADIUS 1.0   //[1.0 1.5 2.0 3.0]
+#define SILHOUETTE_OPACITY 0.20 //[0.10 0.15 0.20 0.28]
 
 // Benchmark ladder: each level also applies the ones below it. Used to measure what each stage really costs.
 #define BENCH 0                 //[0 1 2 3 4]

@@ -12,6 +12,7 @@
 #define CINEMATIC_BLUR          // Camera motion blur, only costs anything while the view is moving
 #define BLUR_STRENGTH 1.0       //[0.5 1.0 1.5 2.0]
 #define WATER_DEPTH             // Depth colour and absorption for water (needs a tiny second buffer, colortex1, written only by water)
+#define WATER_CAUSTICS          // Procedural sunlight patterns on submerged surfaces
 //#define WATER_FOAM            // Optional thin foam where water meets blocks (off: it looked like white smears)
 #define SUN_SIZE 1.0            //[0.7 1.0 1.5 2.0 3.0]  size multiplier of the round sun and moon
 #define CLOUD_EXTINCTION 1.1    //[0.7 0.9 1.1 1.4 1.8]  Beer-Lambert strength of cloud self-shadowing: higher = darker bellies

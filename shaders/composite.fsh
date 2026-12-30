@@ -159,6 +159,30 @@ void main() {
         #endif
     }
 
+    // Subtle white silhouette: detect foreground depth discontinuities around opaque pixels.
+    #ifdef SILHOUETTE_OUTLINE
+    if (depth < 1.0) {
+        float centerZ = linZ(depth);
+        vec2 px = vec2(SILHOUETTE_RADIUS / viewWidth, SILHOUETTE_RADIUS / viewHeight);
+        float edgeStrength = 0.0;
+        float d0 = texture2D(depthtex0, texcoord + vec2(px.x, 0.0)).r;
+        float d1 = texture2D(depthtex0, texcoord - vec2(px.x, 0.0)).r;
+        float d2 = texture2D(depthtex0, texcoord + vec2(0.0, px.y)).r;
+        float d3 = texture2D(depthtex0, texcoord - vec2(0.0, px.y)).r;
+        float z0 = (d0 >= 1.0) ? far : linZ(d0);
+        float z1 = (d1 >= 1.0) ? far : linZ(d1);
+        float z2 = (d2 >= 1.0) ? far : linZ(d2);
+        float z3 = (d3 >= 1.0) ? far : linZ(d3);
+        float e0 = abs(z0 - centerZ) / max(min(z0, centerZ), 1.0);
+        float e1 = abs(z1 - centerZ) / max(min(z1, centerZ), 1.0);
+        float e2 = abs(z2 - centerZ) / max(min(z2, centerZ), 1.0);
+        float e3 = abs(z3 - centerZ) / max(min(z3, centerZ), 1.0);
+        edgeStrength = max(max(e0, e1), max(e2, e3));
+        edgeStrength = smoothstep(0.012, 0.060, edgeStrength);
+        col = mix(col, vec3(1.0), edgeStrength * SILHOUETTE_OPACITY);
+    }
+    #endif
+
     #if defined(GODRAYS) && defined(OVERWORLD)
     if (isEyeInWater == 0) {
         vec3 sunV = normalize(sunPosition);

@@ -121,24 +121,7 @@ void main() {
                     col += vec3(0.45, 0.50, 0.54) * (foam * (0.15 + 0.85 * dayFactor(sunW.y)));
                 }
                 #endif
-                #ifdef WATER_CAUSTICS
-                // Broader, brighter procedural caustics on the opaque floor beneath marked water.
-                if (d1 < 1.0 && thick > 0.05 && thick < 24.0) {
-                    vec4 backVP4 = gbufferProjectionInverse * vec4(texcoord * 2.0 - 1.0, d1 * 2.0 - 1.0, 1.0);
-                    vec3 backVP = backVP4.xyz / backVP4.w;
-                    vec3 worldP = (gbufferModelViewInverse * vec4(backVP, 1.0)).xyz + cameraPosition;
-                    vec2 cp = worldP.xz;
-                    float ct = frameTimeCounter;
-                    float ca = sin(dot(cp, vec2(0.82, 0.57)) * 2.4 + ct * 0.85);
-                    float cb = sin(dot(cp, vec2(-0.46, 0.89)) * 2.9 - ct * 0.63);
-                    float cc = sin(dot(cp, vec2(0.96, -0.28)) * 4.1 + ct * 0.47);
-                    float pattern = pow(max(0.0, 0.5 + 0.5 * ca * cb), 4.0);
-                    pattern = max(pattern, pow(max(0.0, 0.5 + 0.5 * cb * cc), 5.0) * 0.75);
-                    float sunLit = smoothstep(-0.20, 0.18, sunW.y) * (1.0 - rainStrength * 0.50);
-                    float depthFade = exp(-thick * 0.08);
-                    col *= 1.0 + pattern * sunLit * depthFade * 0.55;
-                }
-                #endif
+
             }
         }
         #endif

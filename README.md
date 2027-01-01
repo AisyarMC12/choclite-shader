@@ -1,21 +1,39 @@
 # ChocLite Shader
 
-**Super lightweight shader pack for low-end PCs and laptops.**
+**A lightweight Minecraft shader pack for lower-end PCs and laptops.**
 
-ChocLite Shader is a lightweight shader pack and a port of Java's Light Shader. It is packaged in the standard `shaders/` folder format for shader-pack loaders.
+ChocLite is a community shader project by **AisyarMC12**, packaged in the standard shader-pack format for compatible loaders.
 
-- **Version:** 1.0.1
+- **Current stable version:** 1.0.1
+- **Development branch:** `beta`
 - **Target Minecraft version:** 26.4.1
 - **Format:** ZIP shader pack (`shaders/` folder)
-- **License:** MIT
+- **License:** MIT (see [LICENSE](LICENSE))
 
-> Minecraft version compatibility is a target; actual rendering may vary depending on the Minecraft version, graphics driver, and shader loader.
+> Compatibility is a target, not a guarantee. Rendering may vary with the Minecraft version, shader loader, GPU, and driver.
 
-## Features
+## Current features
 
-- Lightweight shader experience for lower-end PCs and laptops.
-- Bloom, fantasy, and realistic visual themes.
-- Distributed as a ZIP shader pack.
+- Lightweight lighting and atmosphere.
+- Procedural clouds and night sky.
+- Ambient occlusion, sun shafts, and camera motion blur.
+- Water depth colouring.
+- Bloom (optional).
+- Silhouette outline.
+
+## Beta development
+
+The `beta` branch is used for experimental changes. The following features are being investigated for ChocLite:
+
+- **LabPBR support** — material maps for roughness/smoothness, metalness, reflectance, and emission.
+- **Depth of Field (DoF)** — depth-aware cinematic focus blur.
+- **Wet surfaces** — rain/wetness response for suitable block materials.
+
+These are development targets, not confirmed working features. They will be documented as available after implementation and in-game testing.
+
+The Derivative NeuPolished PBR ON archive supplied as a visual and technical reference is **not included in ChocLite**. Its README explicitly prohibits copying or redistribution. ChocLite's implementations must therefore be independently written and must not reuse that shader's source code or assets.
+
+Water caustics are not part of the current development plan.
 
 ## Installation
 
@@ -30,7 +48,7 @@ You can also visit the [ChocLite Shader page on PlayHorizon](https://playhorizon
 
 ### Manual installation
 
-1. Download the `choclite-1.0.1.zip` build.
+1. Download the ZIP from the relevant GitHub Actions build.
 2. Place the ZIP file in the Minecraft instance's `shaderpacks/` folder (beside `options.txt`).
 3. Launch the game and open **Options → Video Settings → Shader Packs** (the exact menu may differ by loader).
 4. Select **ChocLite Shader**.
@@ -39,12 +57,12 @@ Do not extract the ZIP: the archive should contain the `shaders/` folder at its 
 
 ## Build
 
-This repository includes a GitHub Actions workflow that builds the shader ZIP when relevant files are pushed to `main`.
+GitHub Actions builds the shader ZIP when relevant files are pushed to `main` or `beta`.
 
-1. Open the repository's **Actions** tab.
-2. Select **Build ChocLite Shader**.
-3. Open a successful workflow run.
-4. Download the `choclite-1.0.1` artifact.
+- `main`: stable ZIP name, for example `ChocLite-1.0.1.zip`.
+- `beta`: unique build ZIP name, for example `ChocLite-1.0.1-beta-15.zip`.
+
+To download a build, open the repository's **Actions** tab, select a successful **Build ChocLite Shader** run, and download its artifact.
 
 ## Links
 
@@ -54,10 +72,6 @@ This repository includes a GitHub Actions workflow that builds the shader ZIP wh
 
 ## Credits
 
-ChocLite Shader is made by **AisyarMC12**. The PlayHorizon listing describes it as a port of Java's Light Shader.
+ChocLite Shader is created and maintained by **AisyarMC12**.
 
-This is an independent community project and is not an official Minecraft product, nor is it approved by or associated with Mojang or Microsoft.
-
-## License
-
-See [LICENSE](LICENSE) for the license terms.
+This is an independent community project. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.

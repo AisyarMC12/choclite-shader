@@ -25,14 +25,15 @@ jobs:
           mkdir -p dist
           suffix=""
           if [ "${GITHUB_REF_NAME}" = "beta" ]; then suffix="-beta"; fi
-          archive="ChocLite-1.0.1${suffix}.zip"
+          build_number="${GITHUB_RUN_NUMBER}"
+          if [ "${GITHUB_REF_NAME}" = "beta" ]; then archive="ChocLite-1.0.1-beta-${build_number}.zip"; else archive="ChocLite-1.0.1.zip"; fi
           zip -r "dist/${archive}" shaders LICENSE
           unzip -l "dist/${archive}"
 
       - name: Upload shader ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: ChocLite-1.0.1${{ github.ref_name == 'beta' && '-beta' || '' }}.zip
-          path: dist/ChocLite-1.0.1${{ github.ref_name == 'beta' && '-beta' || '' }}.zip
+          name: ChocLite-1.0.1${{ github.ref_name == 'beta' && format('-beta-{0}', github.run_number) || '' }}.zip
+          path: dist/ChocLite-1.0.1${{ github.ref_name == 'beta' && format('-beta-{0}', github.run_number) || '' }}.zip
           if-no-files-found: error
           retention-days: 30

@@ -122,8 +122,8 @@ void main() {
                 }
                 #endif
                 #ifdef WATER_CAUSTICS
-                // Screen-space caustics: reconstruct the opaque surface behind the marked water surface.
-                if (d1 < 1.0 && thick > 0.25 && thick < 12.0) {
+                // Broader, brighter procedural caustics on the opaque floor beneath marked water.
+                if (d1 < 1.0 && thick > 0.05 && thick < 24.0) {
                     vec4 backVP4 = gbufferProjectionInverse * vec4(texcoord * 2.0 - 1.0, d1 * 2.0 - 1.0, 1.0);
                     vec3 backVP = backVP4.xyz / backVP4.w;
                     vec3 worldP = (gbufferModelViewInverse * vec4(backVP, 1.0)).xyz + cameraPosition;
@@ -132,11 +132,11 @@ void main() {
                     float ca = sin(dot(cp, vec2(0.82, 0.57)) * 2.4 + ct * 0.85);
                     float cb = sin(dot(cp, vec2(-0.46, 0.89)) * 2.9 - ct * 0.63);
                     float cc = sin(dot(cp, vec2(0.96, -0.28)) * 4.1 + ct * 0.47);
-                    float pattern = pow(max(0.0, 0.5 + 0.5 * ca * cb), 9.0);
-                    pattern = max(pattern, pow(max(0.0, 0.5 + 0.5 * cb * cc), 11.0) * 0.65);
-                    float sunLit = smoothstep(-0.12, 0.28, sunW.y) * (1.0 - rainStrength * 0.65);
-                    float depthFade = exp(-thick * 0.16);
-                    col *= 1.0 + pattern * sunLit * depthFade * 0.22;
+                    float pattern = pow(max(0.0, 0.5 + 0.5 * ca * cb), 4.0);
+                    pattern = max(pattern, pow(max(0.0, 0.5 + 0.5 * cb * cc), 5.0) * 0.75);
+                    float sunLit = smoothstep(-0.20, 0.18, sunW.y) * (1.0 - rainStrength * 0.50);
+                    float depthFade = exp(-thick * 0.08);
+                    col *= 1.0 + pattern * sunLit * depthFade * 0.55;
                 }
                 #endif
             }

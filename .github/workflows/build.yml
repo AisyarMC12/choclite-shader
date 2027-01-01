@@ -2,7 +2,7 @@ name: Build ChocLite Shader
 
 on:
   push:
-    branches: [main]
+    branches: [main, beta]
     paths:
       - "shaders/**"
       - "LICENSE"
@@ -23,13 +23,16 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          zip -r dist/choclite-1.0.1.zip shaders LICENSE
-          unzip -l dist/choclite-1.0.1.zip
+          suffix=""
+          if [ "${GITHUB_REF_NAME}" = "beta" ]; then suffix="-beta"; fi
+          archive="ChocLite-1.0.1${suffix}.zip"
+          zip -r "dist/${archive}" shaders LICENSE
+          unzip -l "dist/${archive}"
 
       - name: Upload shader ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: choclite-1.0.1
-          path: dist/choclite-1.0.1.zip
+          name: ChocLite-1.0.1${{ github.ref_name == 'beta' && '-beta' || '' }}.zip
+          path: dist/ChocLite-1.0.1${{ github.ref_name == 'beta' && '-beta' || '' }}.zip
           if-no-files-found: error
           retention-days: 30
